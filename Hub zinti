@@ -1,0 +1,582 @@
+-- Уведомление о загрузке
+game:GetService("StarterGui"):SetCore("SendNotification", {
+    Title = "Z1NTY HUB",
+    Text = "Загрузка...",
+    Duration = 1
+})
+
+-- Создание GUI (запомнить при логие)
+local gui = Instance.new("ScreenGui")
+gui.Name = "Z1NTY_Hub"
+gui.ResetOnSpawn = false
+gui.Parent = game.CoreGui
+
+-- Главное окно
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 600, 0, 350)
+frame.Position = UDim2.new(0.5, -300, 0.5, -175)
+frame.BackgroundColor3 = Color3.fromRGB(5, 10, 20)
+frame.BorderSizePixel = 0
+frame.Active = true
+frame.Draggable = true
+frame.Parent = gui
+
+-- Скругление
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 15)
+corner.Parent = frame
+
+-- Неон
+local stroke = Instance.new("UIStroke")
+stroke.Thickness = 2
+stroke.Color = Color3.fromRGB(0, 200, 255)
+stroke.Parent = frame
+
+-- Верхняя панель
+local top = Instance.new("Frame")
+top.Size = UDim2.new(1, 0, 0, 40)
+top.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
+top.BorderSizePixel = 0
+top.Parent = frame
+
+local topCorner = Instance.new("UICorner")
+topCorner.CornerRadius = UDim.new(0, 15)
+topCorner.Parent = top
+
+-- Название
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(0, 200, 1, 0)
+title.Position = UDim2.new(0, 10, 0, 0)
+title.BackgroundTransparency = 1
+title.Text = "Z1NTY HUB"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.TextScaled = true
+title.Font = Enum.Font.GothamBlack
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.Parent = top
+
+-- Кнопка свернуть
+local minBtn = Instance.new("TextButton")
+minBtn.Size = UDim2.new(0, 25, 0, 25)
+minBtn.Position = UDim2.new(1, -35, 0, 7.5)
+minBtn.BackgroundColor3 = Color3.fromRGB(255, 50, 50)
+minBtn.Text = "−"
+minBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+minBtn.TextScaled = true
+minBtn.Font = Enum.Font.GothamBold
+minBtn.BorderSizePixel = 0
+minBtn.Parent = top
+
+local minCorner = Instance.new("UICorner")
+minCorner.CornerRadius = UDim.new(1, 0)
+minCorner.Parent = minBtn
+
+-- Левая панель
+local left = Instance.new("Frame")
+left.Size = UDim2.new(0.4, -10, 1, -55)
+left.Position = UDim2.new(0, 10, 0, 45)
+left.BackgroundColor3 = Color3.fromRGB(10, 15, 30)
+left.BackgroundTransparency = 0.2
+left.BorderSizePixel = 0
+left.Parent = frame
+
+local leftCorner = Instance.new("UICorner")
+leftCorner.CornerRadius = UDim.new(0, 10)
+leftCorner.Parent = left
+
+-- Правая панель
+local right = Instance.new("Frame")
+right.Size = UDim2.new(0.6, -10, 1, -55)
+right.Position = UDim2.new(0.4, 5, 0, 45)
+right.BackgroundColor3 = Color3.fromRGB(10, 15, 30)
+right.BackgroundTransparency = 0.2
+right.BorderSizePixel = 0
+right.Parent = frame
+
+local rightCorner = Instance.new("UICorner")
+rightCorner.CornerRadius = UDim.new(0, 10)
+rightCorner.Parent = right
+
+-- Заголовки
+local leftTitle = Instance.new("TextLabel")
+leftTitle.Size = UDim2.new(1, -10, 0, 25)
+leftTitle.Position = UDim2.new(0, 5, 0, 5)
+leftTitle.BackgroundTransparency = 1
+leftTitle.Text = "ЧИТЫ"
+leftTitle.TextColor3 = Color3.fromRGB(0, 200, 255)
+leftTitle.TextScaled = true
+leftTitle.Font = Enum.Font.GothamBlack
+leftTitle.Parent = left
+
+local rightTitle = Instance.new("TextLabel")
+rightTitle.Size = UDim2.new(1, -10, 0, 25)
+rightTitle.Position = UDim2.new(0, 5, 0, 5)
+rightTitle.BackgroundTransparency = 1
+rightTitle.Text = "НАСТРОЙКИ"
+rightTitle.TextColor3 = Color3.fromRGB(0, 200, 255)
+rightTitle.TextScaled = true
+rightTitle.Font = Enum.Font.GothamBlack
+rightTitle.Parent = right
+
+-- Скроллы
+local leftScroll = Instance.new("ScrollingFrame")
+leftScroll.Size = UDim2.new(1, -10, 1, -35)
+leftScroll.Position = UDim2.new(0, 5, 0, 30)
+leftScroll.BackgroundTransparency = 1
+leftScroll.BorderSizePixel = 0
+leftScroll.CanvasSize = UDim2.new(0, 0, 0, 250)
+leftScroll.ScrollBarThickness = 4
+leftScroll.ScrollBarImageColor3 = Color3.fromRGB(0, 200, 255)
+leftScroll.Parent = left
+
+local rightScroll = Instance.new("ScrollingFrame")
+rightScroll.Size = UDim2.new(1, -10, 1, -35)
+rightScroll.Position = UDim2.new(0, 5, 0, 30)
+rightScroll.BackgroundTransparency = 1
+rightScroll.BorderSizePixel = 0
+rightScroll.CanvasSize = UDim2.new(0, 0, 0, 300)
+rightScroll.ScrollBarThickness = 4
+rightScroll.ScrollBarImageColor3 = Color3.fromRGB(0, 200, 255)
+rightScroll.Parent = right
+
+-- ========== ПЕРЕМЕННЫЕ ==========
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local player = Players.LocalPlayer
+local connections = {}
+local cheats = {
+    esp = false,
+    noclip = false,
+    xray = false,
+    killAura = false,
+    aimbot = false,
+    speed = false,
+    jump = false,
+    killAuraRange = 50
+}
+
+-- Функция уведомления
+local function notify(msg)
+    game:GetService("StarterGui"):SetCore("SendNotification", {
+        Title = "Z1NTY HUB",
+        Text = msg,
+        Duration = 1.5
+    })
+end
+
+-- ========== ФУНКЦИИ ЧИТОВ ==========
+
+-- ESP
+function toggleESP(state)
+    cheats.esp = state
+    if state then
+        notify("ESP включен")
+        for _, plr in pairs(Players:GetPlayers()) do
+            if plr ~= player then
+                createESP(plr)
+            end
+        end
+        connections.esp = Players.PlayerAdded:Connect(function(plr)
+            if plr ~= player then
+                plr.CharacterAdded:Connect(function()
+                    createESP(plr)
+                end)
+            end
+        end)
+    else
+        notify("ESP выключен")
+        for _, v in pairs(workspace:GetDescendants()) do
+            if v.Name == "Z1NTY_ESP" then
+                v:Destroy()
+            end
+        end
+        if connections.esp then
+            connections.esp:Disconnect()
+        end
+    end
+end
+
+function createESP(plr)
+    plr.CharacterAdded:Connect(function(char)
+        task.wait(0.5)
+        if cheats.esp and char then
+            local hl = Instance.new("Highlight")
+            hl.Name = "Z1NTY_ESP"
+            hl.FillColor = Color3.fromRGB(255, 0, 0)
+            hl.OutlineColor = Color3.fromRGB(255, 255, 255)
+            hl.FillTransparency = 0.5
+            hl.Parent = char
+        end
+    end)
+    if plr.Character and cheats.esp then
+        local hl = Instance.new("Highlight")
+        hl.Name = "Z1NTY_ESP"
+        hl.FillColor = Color3.fromRGB(255, 0, 0)
+        hl.OutlineColor = Color3.fromRGB(255, 255, 255)
+        hl.FillTransparency = 0.5
+        hl.Parent = plr.Character
+    end
+end
+
+-- NOCLIP
+function toggleNoclip(state)
+    cheats.noclip = state
+    if state then
+        notify("NOCLIP включен")
+        connections.noclip = RunService.Stepped:Connect(function()
+            if player.Character then
+                for _, part in pairs(player.Character:GetDescendants()) do
+                    if part:IsA("BasePart") then
+                        part.CanCollide = false
+                    end
+                end
+            end
+        end)
+    else
+        notify("NOCLIP выключен")
+        if connections.noclip then
+            connections.noclip:Disconnect()
+        end
+    end
+end
+
+-- XRAY
+function toggleXray(state)
+    cheats.xray = state
+    if state then
+        notify("XRAY включен")
+        for _, part in pairs(workspace:GetDescendants()) do
+            if part:IsA("BasePart") and not part:FindFirstChild("OriginalTransparency") then
+                local val = Instance.new("NumberValue")
+                val.Name = "OriginalTransparency"
+                val.Value = part.Transparency
+                val.Parent = part
+                part.Transparency = 0.8
+            end
+        end
+    else
+        notify("XRAY выключен")
+        for _, part in pairs(workspace:GetDescendants()) do
+            if part:IsA("BasePart") then
+                local val = part:FindFirstChild("OriginalTransparency")
+                if val then
+                    part.Transparency = val.Value
+                    val:Destroy()
+                end
+            end
+        end
+    end
+end
+
+-- KILL AURA (РАБОЧАЯ)
+function toggleKillAura(state)
+    cheats.killAura = state
+    if state then
+        notify("KILL AURA включен (радиус " .. cheats.killAuraRange .. ")")
+        connections.killAura = RunService.Heartbeat:Connect(function()
+            if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+                local myPos = player.Character.HumanoidRootPart.Position
+                for _, plr in pairs(Players:GetPlayers()) do
+                    if plr ~= player and plr.Character and plr.Character:FindFirstChild("Humanoid") then
+                        local target = plr.Character:FindFirstChild("HumanoidRootPart") or plr.Character:FindFirstChild("Torso") or plr.Character:FindFirstChild("Head")
+                        if target then
+                            local dist = (myPos - target.Position).Magnitude
+                            if dist <= cheats.killAuraRange then
+                                plr.Character.Humanoid.Health = 0
+                                plr.Character:BreakJoints()
+                            end
+                        end
+                    end
+                end
+            end
+        end)
+    else
+        notify("KILL AURA выключен")
+        if connections.killAura then
+            connections.killAura:Disconnect()
+        end
+    end
+end
+
+-- AIMBOT
+function toggleAimbot(state)
+    cheats.aimbot = state
+    if state then
+        notify("AIMBOT включен")
+        connections.aimbot = RunService.RenderStepped:Connect(function()
+            local camera = workspace.CurrentCamera
+            local closest = nil
+            local closestDist = math.huge
+            for _, plr in pairs(Players:GetPlayers()) do
+                if plr ~= player and plr.Character and plr.Character:FindFirstChild("Head") then
+                    local head = plr.Character.Head
+                    local dist = (camera.CFrame.Position - head.Position).Magnitude
+                    if dist < 100 and dist < closestDist then
+                        closestDist = dist
+                        closest = head
+                    end
+                end
+            end
+            if closest then
+                camera.CFrame = CFrame.new(camera.CFrame.Position, closest.Position)
+            end
+        end)
+    else
+        notify("AIMBOT выключен")
+        if connections.aimbot then
+            connections.aimbot:Disconnect()
+        end
+    end
+end
+
+-- SPEED
+function toggleSpeed(state)
+    cheats.speed = state
+    if player.Character and player.Character:FindFirstChild("Humanoid") then
+        if state then
+            player.Character.Humanoid.WalkSpeed = 50
+            notify("SPEED BOOST включен")
+        else
+            player.Character.Humanoid.WalkSpeed = 16
+            notify("SPEED BOOST выключен")
+        end
+    end
+end
+
+-- JUMP
+function toggleJump(state)
+    cheats.jump = state
+    if player.Character and player.Character:FindFirstChild("Humanoid") then
+        if state then
+            player.Character.Humanoid.JumpPower = 100
+            notify("JUMP BOOST включен")
+        else
+            player.Character.Humanoid.JumpPower = 50
+            notify("JUMP BOOST выключен")
+        end
+    end
+end
+
+-- ========== СОЗДАНИЕ ЭЛЕМЕНТОВ ==========
+
+local leftY = 0
+local rightY = 0
+local toggles = {}
+
+-- Кнопка слева
+function addLeftButton(text, cheat)
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(1, -10, 0, 35)
+    btn.Position = UDim2.new(0, 5, 0, leftY)
+    btn.BackgroundColor3 = Color3.fromRGB(20, 30, 50)
+    btn.Text = text
+    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    btn.TextScaled = true
+    btn.Font = Enum.Font.GothamBold
+    btn.BorderSizePixel = 0
+    btn.Parent = leftScroll
+    
+    local btnCorner = Instance.new("UICorner")
+    btnCorner.CornerRadius = UDim.new(0, 8)
+    btnCorner.Parent = btn
+    
+    local btnStroke = Instance.new("UIStroke")
+    btnStroke.Thickness = 1.5
+    btnStroke.Color = Color3.fromRGB(0, 200, 255)
+    btnStroke.Parent = btn
+    
+    btn.MouseButton1Click:Connect(function()
+        if toggles[cheat] then
+            toggles[cheat].btn:Click()
+        end
+    end)
+    
+    leftY = leftY + 40
+    leftScroll.CanvasSize = UDim2.new(0, 0, 0, leftY + 10)
+end
+
+-- Переключатель справа
+function addToggle(text, cheat, default)
+    local frame = Instance.new("Frame")
+    frame.Size = UDim2.new(1, -10, 0, 35)
+    frame.Position = UDim2.new(0, 5, 0, rightY)
+    frame.BackgroundColor3 = Color3.fromRGB(20, 30, 50)
+    frame.BackgroundTransparency = 0.2
+    frame.BorderSizePixel = 0
+    frame.Parent = rightScroll
+    
+    local frameCorner = Instance.new("UICorner")
+    frameCorner.CornerRadius = UDim.new(0, 6)
+    frameCorner.Parent = frame
+    
+    local label = Instance.new("TextLabel")
+    label.Size = UDim2.new(1, -50, 1, 0)
+    label.Position = UDim2.new(0, 10, 0, 0)
+    label.BackgroundTransparency = 1
+    label.Text = text
+    label.TextColor3 = Color3.fromRGB(255, 255, 255)
+    label.TextScaled = true
+    label.Font = Enum.Font.Gotham
+    label.TextXAlignment = Enum.TextXAlignment.Left
+    label.Parent = frame
+    
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(0, 40, 0, 25)
+    btn.Position = UDim2.new(1, -45, 0.5, -12.5)
+    btn.BackgroundColor3 = default and Color3.fromRGB(0, 200, 0) or Color3.fromRGB(100, 100, 100)
+    btn.Text = default and "ON" or "OFF"
+    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    btn.TextScaled = true
+    btn.Font = Enum.Font.GothamBold
+    btn.BorderSizePixel = 0
+    btn.Parent = frame
+    
+    local btnCorner = Instance.new("UICorner")
+    btnCorner.CornerRadius = UDim.new(0, 5)
+    btnCorner.Parent = btn
+    
+    local state = default
+    
+    btn.MouseButton1Click:Connect(function()
+        state = not state
+        btn.BackgroundColor3 = state and Color3.fromRGB(0, 200, 0) or Color3.fromRGB(100, 100, 100)
+        btn.Text = state and "ON" or "OFF"
+        
+        if cheat == "esp" then toggleESP(state) end
+        if cheat == "noclip" then toggleNoclip(state) end
+        if cheat == "xray" then toggleXray(state) end
+        if cheat == "killAura" then toggleKillAura(state) end
+        if cheat == "aimbot" then toggleAimbot(state) end
+        if cheat == "speed" then toggleSpeed(state) end
+        if cheat == "jump" then toggleJump(state) end
+    end)
+    
+    toggles[cheat] = {btn = btn, frame = frame}
+    
+    rightY = rightY + 40
+    rightScroll.CanvasSize = UDim2.new(0, 0, 0, rightY + 10)
+end
+
+-- Ползунок
+function addSlider(text, min, max, default, callback)
+    local frame = Instance.new("Frame")
+    frame.Size = UDim2.new(1, -10, 0, 50)
+    frame.Position = UDim2.new(0, 5, 0, rightY)
+    frame.BackgroundColor3 = Color3.fromRGB(20, 30, 50)
+    frame.BackgroundTransparency = 0.2
+    frame.BorderSizePixel = 0
+    frame.Parent = rightScroll
+    
+    local frameCorner = Instance.new("UICorner")
+    frameCorner.CornerRadius = UDim.new(0, 6)
+    frameCorner.Parent = frame
+    
+    local label = Instance.new("TextLabel")
+    label.Size = UDim2.new(1, -20, 0, 15)
+    label.Position = UDim2.new(0, 10, 0, 5)
+    label.BackgroundTransparency = 1
+    label.Text = text .. ": " .. default
+    label.TextColor3 = Color3.fromRGB(0, 200, 255)
+    label.TextScaled = true
+    label.Font = Enum.Font.GothamBold
+    label.TextXAlignment = Enum.TextXAlignment.Left
+    label.Parent = frame
+    
+    local slider = Instance.new("Frame")
+    slider.Size = UDim2.new(1, -30, 0, 8)
+    slider.Position = UDim2.new(0, 15, 0, 30)
+    slider.BackgroundColor3 = Color3.fromRGB(40, 50, 70)
+    slider.BorderSizePixel = 0
+    slider.Parent = frame
+    
+    local sliderCorner = Instance.new("UICorner")
+    sliderCorner.CornerRadius = UDim.new(1, 0)
+    sliderCorner.Parent = slider
+    
+    local fill = Instance.new("Frame")
+    fill.Size = UDim2.new((default - min) / (max - min), 0, 1, 0)
+    fill.BackgroundColor3 = Color3.fromRGB(0, 200, 255)
+    fill.BorderSizePixel = 0
+    fill.Parent = slider
+    
+    local fillCorner = Instance.new("UICorner")
+    fillCorner.CornerRadius = UDim.new(1, 0)
+    fillCorner.Parent = fill
+    
+    local dragging = false
+    local value = default
+    
+    slider.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 then
+            dragging = true
+        end
+    end)
+    
+    slider.InputEnded:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 then
+            dragging = false
+        end
+    end)
+    
+    game:GetService("UserInputService").InputChanged:Connect(function(input)
+        if dragging and input.UserInputType == Enum.UserInputType.MouseMovement then
+            local pos = UserInputService:GetMouseLocation()
+            local absPos = slider.AbsolutePosition
+            local absSize = slider.AbsoluteSize
+            local percent = math.clamp((pos.X - absPos.X) / absSize.X, 0, 1)
+            value = math.floor(min + (max - min) * percent)
+            fill.Size = UDim2.new(percent, 0, 1, 0)
+            label.Text = text .. ": " .. value
+            callback(value)
+        end
+    end)
+    
+    rightY = rightY + 55
+    rightScroll.CanvasSize = UDim2.new(0, 0, 0, rightY + 10)
+end
+
+-- ========== СОЗДАЕМ ИНТЕРФЕЙС ==========
+
+addLeftButton("👁️ ESP", "esp")
+addLeftButton("🚶 NOCLIP", "noclip")
+addLeftButton("🔍 XRAY", "xray")
+addLeftButton("💀 KILL AURA", "killAura")
+addLeftButton("🎯 AIMBOT", "aimbot")
+addLeftButton("⚡ SPEED", "speed")
+addLeftButton("🦘 JUMP", "jump")
+
+addToggle("ESP", "esp", false)
+addToggle("NOCLIP", "noclip", false)
+addToggle("XRAY", "xray", false)
+addToggle("KILL AURA", "killAura", false)
+addSlider("Радиус Kill Aura", 10, 300, 50, function(v) cheats.killAuraRange = v end)
+addToggle("AIMBOT", "aimbot", false)
+addToggle("SPEED", "speed", false)
+addToggle("JUMP", "jump", false)
+
+-- Сворачивание
+local minimized = false
+minBtn.MouseButton1Click:Connect(function()
+    minimized = not minimized
+    if minimized then
+        left.Visible = false
+        right.Visible = false
+        frame.Size = UDim2.new(0, 600, 0, 40)
+        minBtn.Text = "+"
+    else
+        left.Visible = true
+        right.Visible = true
+        frame.Size = UDim2.new(0, 600, 0, 350)
+        minBtn.Text = "−"
+    end
+end)
+
+-- Финальное уведомление
+task.wait(2)
+game:GetService("StarterGui"):SetCore("SendNotification", {
+    Title = "Z1NTY HUB",
+    Text = "Чит запущен, чтобы выключить нажмите снова",
+    Duration = 3
+})
